@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  name      String
+  price     Int
+  unit      String
+  category  String
+  image     String
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id           Int      @id @default(autoincrement())
+  customerName String
+  phone        String
+  total        Int
+  items        String   @db.Text
+  status       String   @default("Pending")
+  createdAt    DateTime @default(now())
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  role      String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+}
